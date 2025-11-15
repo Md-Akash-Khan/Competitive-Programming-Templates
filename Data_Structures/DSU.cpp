@@ -90,3 +90,26 @@ void Union(int a, int b) {
 }
 
 };
+
+
+// ensures your floating-point calculations are exact
+
+
+from decimal import Decimal, getcontext
+
+# Set the precision (number of significant digits)
+getcontext().prec = 50  # You can set this to any number you want
+
+# Example numbers
+a = Decimal('1') / Decimal('7')  # 1/7
+
+print("High precision 1/7:", a)
+
+# You can also get the current context
+context = getcontext()
+print("Current precision:", context.prec)
+
+# Example: another division
+b = Decimal('22') / Decimal('7')
+print("22/7 with high precision:", b)
+
